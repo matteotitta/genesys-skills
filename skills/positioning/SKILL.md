@@ -1,76 +1,92 @@
 ---
-name: positioning
-description: Works out a B2B SaaS company's positioning: maps anchors and competitive alternatives, scores options, presents 2-3 positioning bets side by side, then locks the chosen one into a positioning statement. Use when asked for positioning, a positioning statement or how to stand out.
+name: "positioning"
+description: "Develops B2B SaaS positioning from your ICP, competitor and win-loss evidence. Maps what buyers compare you to, chooses between leading with a category or a problem, picks a primary and secondary anchor and up to three defensible differentiators, lays out 2 to 4 worked positioning options with a comparison canvas so you can decide, then locks the chosen one and tests it (clarity ladder, guarantee test). Triggers: \"positioning\", \"how do we position\", \"what category are we in\", \"how do we differentiate from\", \"our homepage is confusing\", \"positioning options\". Run before /messaging. Not for taglines or a messaging library (use /messaging)."
+version: "1.0.0"
+license: "MIT"
 ---
 
-# B2B positioning strategy
+# Positioning
 
-Develop clear, defensible positioning for B2B SaaS products. Synthesizes ICP + competitor + brand context into a binary strategy choice (category vs problem), primary/secondary anchors, defensible differentiators, and a positioning statement that survives the 5-second clarity test.
+Decide what you are, who it's for, what they'd use instead, and why you're the better choice, in words a buyer understands in five seconds. The method follows the public April Dunford school: start from the competitive alternatives buyers actually consider, and build out from there.
 
-## When to run
+## When to use it
 
-Invoke when the user says:
-- "Help me position [product/company]" / "Positioning strategy for [company]"
-- "What category should we be in?" / "How do I differentiate from [competitor]?"
-- "Our homepage isn't converting" / "Our messaging is confusing"
-- "Should we niche down or go broad?" / "How do I explain what we do?"
-- "Multi-product positioning help"
-- "Give me positioning options / scenarios" / "What are the decisions to make on positioning?" → scenarios mode (N fully-worked bets + canvas + recommended pick)
+- The homepage doesn't explain what you do, or demos start with "so what is it exactly?".
+- You're choosing between going broad and niching down.
+- A new product, a new segment, or a competitor that moved.
 
-Do NOT invoke when the user wants landing page copy, a full messaging library, competitor research only, or ICP research only.
+Don't use it for taglines, value props or a full messaging library (`/messaging`, which runs after this), or for research you haven't done yet.
 
 ## Inputs
 
-**Required:**
-- Company/product name and basic description
-- Website URL (accessible, fetchable)
+**Required:** company name, a short description and the website URL.
 
-**Recommended (improve quality):**
-- Buyer personas or ICP notes → sharpens persona + problem anchors
-- Competitor notes → enables competitive alternative mapping
-- Win/loss notes or call transcripts → real decision criteria, objections
-- Sales feedback → what's working in conversations
+**Recommended:** `context/icp/`, `context/competitors/`, `context/win-loss/` and `context/expert-pov/`. Positioning without ICP and competitor evidence is opinion. If those are missing, say so, run what you can, and offer `/icp-research` and `/competitor-research` first.
 
-**If inputs missing:** Ask for website URL. Identify founder type early (customer-focused / technology-focused / competition-focused) — drives the approach sequence.
+**Paths.** Write to `context/positioning/MMYY-positioning.md`. Agency or consultant? Swap `context/` for `clients/<client>/context/` throughout.
 
 ## Steps
 
-**Mode:** Phase 3 presents the top-N anchor combinations as positioning options + a comparison canvas (the scenarios / decisions-to-make step), then collapses to the option the client picks and runs the validation steps on it. `--scenarios[=N]` emits just the options + canvas standalone (a good closer for a competitor deck); default N=3. The single-committed-position outcome and the downstream contract are unchanged once a pick is made. → see the premium reference
+1. **Read the current state.** Fetch the homepage, pricing and about pages. Run the five-second test: do the headline and sub-headline say what it is and who it's for? Note the category, differentiation and ICP the site claims today.
+2. **Map the alternatives.** What would a buyer do if you didn't exist?
+   - do it manually
+   - keep a legacy tool
+   - buy a direct competitor
+   - stretch an adjacent tool
+   - do nothing
+   - build it with a general AI assistant
 
-1. **Phase 1 — Discovery & current state.** Fetch website (homepage, pricing, about, product). Apply 5-second clarity test on H1+H2. Identify founder type. Extract current category / differentiation / ICP / problem claimed. → see the premium reference
-2. **Phase 2 — Anchor & alternative mapping.** Map 6 anchor types (Activity, Product Category, Use Case, Problem, Persona, Competitive Alternative). Map 5 alternative types (Manual/DIY, Legacy incumbent, Direct competitor, Adjacent tool, Status quo). Run Esner Decision Tree (Framework 13) to get a starting hypothesis. Score top combinations on Clarity / Differentiation / Relevance. Classify market maturity (emerging vs mature). → see the premium reference
-3. **Phase 3 — Present scenarios, decide, commit.** Take the top-N scored anchor combinations from Step 2.4 (default 3) and expand each into a fully-worked positioning option: concrete hero H1/H2, primary + secondary anchors with type labels, value triad (category / problem / differentiation), secondary angle archetype (Framework 14: Niche / Low-Cost / Premium / Unique Attribute / Lite — max 2), thesis, and risks. Each option must shift its primary anchor or binary strategy — no two options that are the same bet reworded. Assemble the comparison canvas (one column per option; confidence dot per cell mapped to VERIFIED/INFERRED/ESTIMATED/UNAVAILABLE). Mark a recommended pick and name the trade-off each option forces. Present as decisions to make → client picks one. Then collapse to the chosen option: lock its binary strategy (category vs problem), anchors, and 2-3 defensible differentiators (delivery / guarantee / focus / proprietary); determine market focus with TAM math; pick the primary competitive alternative. → see the premium reference + the premium reference
-4. **Run clarity ladder.** (On the committed option once a scenario is picked.) Compress positioning to 1 word, 1 phrase, 1 sentence, 1 paragraph. If any level fails, revisit anchor or differentiator selection.
-5. **Run guarantee test.** For each differentiator: would you guarantee with money on the line? Verdict Pass / Fail / Partial. Cross-reference proof type per anchor (Framework 15: Activity → Before/After, Use Case → Workflow + Outcome, Category → Comparative, Competitive Alt → Switch/Upgrade).
-6. **Map strategic implications.** Document what each decision implies for messaging direction, ICP sharpening, competitive counter-positions. If competitor notes are available, include voice calibration. These implications guide the messaging, persona and tone-of-voice work that follows.
-7. **Compose output.** Use template at the premium reference (scenarios mode / `--scenarios`: use the premium reference). Anchor-specific positioning statement template:
-   - Activity: "We help [persona] [do activity] — replacing [manual process] with [product mechanism]."
-   - Use Case: "We help [persona] [accomplish use case] without [key friction] — by [differentiated approach]."
-   - Product Category: "We are a [category] that [key differentiator] — unlike [competitive alternative] which [weakness]."
-   - Competitive Alternative: "We're a [leader]-alternative that [key upgrade] — for [persona] who [unmet need]."
-8. **Channel emphasis guidance.** Same positioning, different facet leads per channel: homepage → primary anchor; thought leadership → Activity/Use Case; comparison pages → Competitive Alternative; sales discovery → Use Case/Activity; case studies → proof type matching primary anchor.
-9. **Self-evaluation.** Run completeness, evidence, guardrail checks. Surface improvements. → see the premium reference
-10. **Review gate (Level 2).** Present full strategy + decisions. Approve or iterate.
-11. **Suggest chain.** If approved: "Want me to run `product-messaging` next?" Tight coupling.
+   Rank them by how often they show up in deals.
+3. **Map the anchors.** What could the positioning hang on?
+   - an activity
+   - a product category
+   - a use case
+   - a problem
+   - a persona
+   - a competitive alternative ("the X alternative for Y")
 
-Frameworks reference (15 total): all detailed in the premium reference. Anti-patterns + gotchas: the premium reference. Changelog + MCP integration: the premium reference.
+   Score the promising combinations on clarity, differentiation and relevance to the ICP.
+4. **Make the binary choice.** Category-led (buyers already know the category and you win inside it) or problem-led (the category is new, crowded or wrong, so you lead with the pain). Use an activity anchor only when no software category fits.
+5. **Lay out the options.** Take the top 2 to 4 combinations (3 by default) and work each one up:
+   - primary and secondary anchor
+   - a hero headline and sub-headline
+   - the value in three parts: category, problem, differentiation
+   - who it's for
+   - the bet it makes
+   - the risks
+
+   Each option must change the anchor or the binary choice. No rewording of the same bet.
+6. **Build the comparison canvas.** One column per option, rows for clarity, differentiation, ICP relevance, proof available, competitive exposure and risk. Mark each cell's confidence: verified, inferred, estimated or unknown. Recommend one and name the trade-off each option forces. The user decides.
+7. **Lock the chosen option.** Up to three differentiators, each one a thing you'd guarantee with money on the line (pass, partial or fail). Name the primary competitive alternative and the market focus, with simple TAM maths (average deal size × customers needed).
+8. **Run the clarity ladder.** Compress the position to one word, one phrase, one sentence and one paragraph. If a level fails, go back to the anchors.
+9. **Write the positioning statement** in the form that fits the anchor:
+   - Use case: "We help [persona] [do the job] without [friction], by [approach]."
+   - Category: "We are a [category] that [differentiator], unlike [alternative] which [weakness]."
+   - Alternative: "We're the [leader] alternative that [upgrade], for [persona] who [unmet need]."
+   - Activity: "We help [persona] [do activity], replacing [manual process] with [mechanism]."
+10. **Map the implications.** What changes for messaging, for the ICP, and which channel leads with which facet (homepage: primary anchor; comparison pages: the alternative; case studies: proof that matches the anchor).
+11. **Hand off** to `/messaging`.
+
+## Output shape
+
+Open with a TLDR (the one-sentence position) and one block of open decisions. Then: current state, alternatives, the options with the canvas, the committed position (anchors, differentiators with guarantee verdicts, statement, clarity ladder), implications, and sources. Each caveat is stated once.
 
 ## What good looks like
 
-### Evaluations
+- A stranger reads the hero and knows what it is and who it's for in five seconds.
+- No more than three differentiators, each one provable.
+- The comparison set matches the buyer. Compare to other vendors only when buyers already use the category.
+- The options are real choices, not three phrasings of one idea.
+- The TAM maths is realistic, not hopeful.
 
-- 5-second clarity test passes (H1+H2 answer "which tools" or "which tasks")
-- Decision tree hypothesis recorded AND validated against scoring matrix
-- Secondary angle archetype selected from Framework 14 (max 2)
-- Clarity ladder passes at all 4 levels (word / phrase / sentence / paragraph)
-- All differentiators have guarantee test verdicts (Pass / Fail / Partial)
-- Proof types align to primary anchor per Framework 15
-- No "platform for X" alone, no invented categories, no "AI-powered" as primary differentiator
-- ≤3 differentiators (focus discipline)
-- Activity anchor used only when no software category exists
-- TAM math is realistic (ACV × customers needed) — not hopeful thinking
-- Strategic implications mapped for messaging, ICP, competitive (and voice if competitor data available)
-- Scenarios mode: exactly N options (default 3, range 2-4), each with a distinct primary anchor or binary strategy (no bet reworded)
-- Scenarios mode: every option has a concrete hero H1+H2 (not a placeholder), a thesis, and a risks list
-- Scenarios mode: canvas present, one column per option, a confidence dot on every cell mapped to VERIFIED/INFERRED/ESTIMATED/UNAVAILABLE (no all-green canvas)
-- Scenarios mode: recommendation framed as decisions to make with the trade-off per option named — not a forced single answer
+## Mistakes to avoid
+
+- "The platform for X" with nothing else.
+- "AI-powered" as the main differentiator.
+- Inventing a category nobody searches for.
+- Choosing the position before mapping the alternatives.
+- Differentiators you couldn't prove to a sceptical buyer.
+
+## Chain
+
+Step 8 of the suggested chain: `/company-context` → `/icp-research` → `/competitor-research` → `/win-loss` → `/expert-pov` → `/tov-guidelines` → `/brand-kit` → **positioning** → `/messaging` → `/funnel-strategy` → `/goals`.

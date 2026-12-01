@@ -2,38 +2,54 @@
 
 # genesys-skills
 
-![Skills](https://img.shields.io/badge/skills-10-6400D7) ![Stars](https://img.shields.io/github/stars/matteotitta/genesys-skills?color=6400D7&labelColor=181723) ![License](https://img.shields.io/badge/license-MIT-BAFDFF?labelColor=181723)
+![Skills](https://img.shields.io/badge/skills-24-6400D7) ![Stars](https://img.shields.io/github/stars/matteotitta/genesys-skills?color=6400D7&labelColor=181723) ![License](https://img.shields.io/badge/license-MIT-BAFDFF?labelColor=181723)
 
-**Ten free Claude Code skills for B2B SaaS product marketing.** Research a company and its competitors, find its ICP, pin down positioning and tone of voice, then plan a launch, write a case study, build a battlecard, plan AEO content and fix a LinkedIn profile. Each one runs on its own: copy the folder in and go.
+**24 free Claude Code skills for B2B SaaS marketers.** Build your marketing context (ICP, competitors, positioning, messaging, voice), then plan and write content and run LinkedIn from it.
 
 I'm [Matteo Titta](https://github.com/matteotitta), founder of [Genesys Growth](https://genesysgrowth.com). These are lite versions of skills I run on client work every week.
 
-## The 10 skills
+## The skills
 
 | Skill | What it does |
 |---|---|
-| [company-context](skills/company-context/SKILL.md) | Researches a company from its URL: funding, team, traction, hiring, plus a qualification score and red flags |
-| [icp-research](skills/icp-research/SKILL.md) | Builds an ICP from the company's own case studies, testimonials and solutions pages |
-| [competitor-research](skills/competitor-research/SKILL.md) | A 13-dimension dossier on one competitor, with sources and confidence levels |
-| [positioning](skills/positioning/SKILL.md) | Maps alternatives and anchors, lays out 2-3 positioning options side by side, then locks the one you pick |
-| [tov-guidelines](skills/tov-guidelines/SKILL.md) | Pulls a company's tone of voice out of its existing content and turns it into usable guidelines |
-| [product-launch](skills/product-launch/SKILL.md) | Turns a launch brief into a tier, a set of tactics, the assets and a timeline |
-| [case-study](skills/case-study/SKILL.md) | Writes a challenge, solution and results case study from verbatim quotes and verified numbers |
-| [battlecards](skills/battlecards/SKILL.md) | One battlecard per competitor that a rep can actually use on a call |
-| [aeo-strategy](skills/aeo-strategy/SKILL.md) | Plans what to publish so ChatGPT, Perplexity and Google AI cite you |
-| [linkedin-profile](skills/linkedin-profile/SKILL.md) | Scores a LinkedIn profile section by section, then rewrites it |
+| `/brand-kit` | Extracts a company's visual identity from screenshots or its website and writes a DESIGN.md brand file. |
+| `/company-context` | Researches a company from its website and public sources and writes a company profile. |
+| `/competitor-research` | Researches one B2B SaaS competitor across 13 dimensions and writes a sourced dossier with an executive summary, a threat level, strengths and… |
+| `/content-audit` | Audits a B2B company's existing content across blog, newsletter, LinkedIn, YouTube and events to set a baseline before planning. |
+| `/content-ops` | Turns a content strategy into a system a team can run. |
+| `/content-strategy` | Builds a B2B content strategy from your context files. |
+| `/expert-pov` | Draws out a founder's or expert's point of view. |
+| `/funnel-strategy` | Works out a company's go-to-market motion from its website and pricing, then maps the funnel stage by stage. |
+| `/goals` | Turns a target someone has already committed to into a plan the team can measure. |
+| `/icp-research` | Builds an ideal customer profile from evidence: case studies, testimonials, customer logos, solutions pages, reviews and any sales notes you have. |
+| `/linkedin-carousels` | Plans a LinkedIn carousel people finish reading. |
+| `/linkedin-comment` | Writes LinkedIn comments on other people's posts that read human and build relationships with buyers and the people they follow. |
+| `/linkedin-content-audit` | Audits the recent posts of one or more LinkedIn creators and shows what works. |
+| `/linkedin-expert-posts` | Writes authority LinkedIn posts in the author's voice: contrarian takes, frameworks, industry analysis, expert breakdowns and predictions. |
+| `/linkedin-hooks` | Writes LinkedIn post hooks (the first one or two lines) aimed at a specific buyer and offer. |
+| `/linkedin-personal-posts` | Writes personal LinkedIn posts in the author's own voice: full story posts built from real experiences, plus short formats. |
+| `/linkedin-profile` | Audits a LinkedIn profile and rewrites the copy so it speaks to one buyer and earns the click. |
+| `/linkedin-weekly-content` | Plans and drafts a week of LinkedIn posts in two stops: first a plan, then full drafts in your voice and a simple posting calendar. |
+| `/messaging` | Builds a product messaging library from your positioning, your website and customer evidence. |
+| `/newsletter` | Writes one B2B newsletter issue built on a single idea. |
+| `/positioning` | Develops B2B SaaS positioning from your ICP, competitor and win-loss evidence. |
+| `/thought-leadership` | Writes long-form thought leadership built on one contrarian, specific governing thought, with every claim sourced. |
+| `/tov-guidelines` | Extracts a company's tone of voice from its own content and turns it into rules a writer or an AI can follow. |
+| `/win-loss` | Analyses sales call transcripts (and churn or renewal calls) to find why deals are won, lost, kept or churned. |
 
-## How to use one
+## How to use them
 
-1. Copy a skill folder into `.claude/skills/` in your project.
-2. Open Claude Code and ask for it by name, for example "run company-context on acme.com".
+1. Copy the skill folders you want into `.claude/skills/` in your project.
+2. Open Claude Code and ask for one by name, for example "run company-context on acme.com".
 3. Read the output, push back where it's wrong, and run the next one.
+
+Start with `company-context`, then `icp-research`, `competitor-research`, `positioning` and `messaging`. Every other skill reads the files those write to `context/`.
+
+Prefer plugins? The same skills install as three plugins from [genesys-free-plugins](https://github.com/matteotitta/genesys-free-plugins).
 
 ## Lite versions
 
-These carry the method: when to run, what to feed in, the steps and the quality bar. The full versions add the reference libraries, output templates and worked examples behind each step, so where a skill says "the premium reference", that part lives in the full version.
-
-The full skills come packaged as plugins with recommended MCP servers and paired agents, and students on [Marketing Engineering University](https://maven.com/matteo-tittarelli/marketing-engineering-university-genesys-growth) get them all.
+These carry the method: when to run, what to feed in, the steps and the quality bar. Students on [Marketing Engineering University](https://maven.com/matteo-tittarelli/marketing-engineering-university-genesys-growth) get the full versions, with the reference material, output templates and worked examples behind each step, packed into 18 plugins.
 
 ## License
 

@@ -1,145 +1,95 @@
 ---
-name: linkedin-profile
-description: Audits a LinkedIn profile section by section with a scoring table, then rewrites the headline, about, experience and featured sections. Use when asked to review, audit, optimise or rewrite a LinkedIn profile.
+name: "linkedin-profile"
+description: "Audits a LinkedIn profile and rewrites the copy so it speaks to one buyer and earns the click: a scored audit of 8 sections, a number check, three headline options, an About section in long and short form, every Experience entry, a Featured plan and a banner brief. Copy only; it does not render images. Triggers: \"LinkedIn profile\", \"profile audit\", \"optimise my LinkedIn profile\", \"rewrite my headline\", \"fix my About section\", \"banner copy\", \"my profile is not converting\". Not for posts, comments or carousels (use the other linkedin skills in this plugin)."
+version: "1.0.0"
+license: "MIT"
 ---
 
-# LinkedIn Profile Optimization
+# LinkedIn profile
 
-Audit a client's LinkedIn profile and generate optimized copy for every section — headline, about, banner, experience, featured, recommendations. Combines Apify scraping for structured profile data with user-provided screenshots for visual assessment, then applies proven profile optimization frameworks.
+Audit a LinkedIn profile and rewrite every written part of it so a buyer who lands there understands, in a few seconds, who it is for, what it fixes and what to do next.
 
-**Why this matters:** LinkedIn's algorithm reads your entire profile as text context to decide content distribution. A misaligned profile suppresses reach regardless of content quality. This skill ensures profile-content alignment before any content program begins.
+A profile is where your posts and comments send people. If it talks about you instead of the reader, the click is wasted no matter how good the content was.
 
-**Source:** Nick Broekema (Content Design) — profile optimization methodology.
+## When to use it
 
-## Claude Code Triggers
+- Before starting a posting routine, so the traffic lands somewhere that converts.
+- When the person has changed offer, role or audience.
+- When the profile gets views but no messages or calls.
 
-**Invoke this skill when user says:**
-- "Optimize [client name]'s LinkedIn profile"
-- "LinkedIn profile audit for [person]"
-- "Rewrite [person]'s LinkedIn headline/about/bio"
-- "Profile optimization for [client]"
-- "Help [name] improve their LinkedIn profile"
-- "[Client] needs a better LinkedIn presence"
-
-**Do NOT invoke when** the user wants to write a LinkedIn post, comments, an infographic or a carousel.
-
----
+Not for writing posts (`/linkedin-expert-posts`, `/linkedin-personal-posts`), comments (`/linkedin-comment`) or carousels (`/linkedin-carousels`). This skill writes copy and a banner brief; a designer or design tool turns the brief into the image.
 
 ## Inputs
 
-### Required
+| Input | Required? | Where it comes from |
+|---|---|---|
+| The current profile | Required | PDF export (More, then Save to PDF) or pasted text |
+| Who the buyer is | Required | `context/icp/` |
+| The offer and the one action you want | Required | Ask the user |
+| Positioning | Recommended | `context/positioning/` |
+| Voice | Recommended | the tone-of-voice file in `context/brand/` |
+| Proof (results, clients, numbers) | Recommended | `context/win-loss/`, `context/expert-pov/` or the user |
+| Website or offer page | Recommended | Ask for the URL; read it with web search or Firecrawl if you have it |
 
-| Input | Description | Source |
-|-------|-------------|--------|
-| **LinkedIn profile** | URL or full name + company | User provides |
-| **ICP description** | Who is this profile trying to attract? | User provides |
+If the ICP or offer is missing, ask for them before writing anything. Without them every line is a guess. If other context files are missing, run from what you have and list what was missing at the top of the output.
 
-### Optional (improve quality)
+Agency users: swap `context/` for `clients/<client>/context/`.
 
-| Input | How It Helps |
-|-------|--------------|
-| TOV guidelines | Voice patterns to match in copy generation |
-| Company context | Positioning, value props, proof points to reference |
-| ICP profile | Detailed pain points and buyer language |
-| Screenshots | Visual assessment of banner and profile picture |
-| Current positioning | Messaging anchors and differentiators |
-| Proof points | Specific metrics, results, client names for banner/about |
+## Steps
 
-**If inputs are missing:** Ask for LinkedIn URL and ICP description at minimum. Request screenshots for banner/profile pic assessment.
+1. **Gather.** Read the profile, the ICP, positioning, voice and proof. Produces: a short fact sheet of who they help, the offer, and every number they claim.
+2. **Number check.** List every figure on the profile (years, clients, revenue, followers, results). Mark each as checked against a source, confirmed by the user, or unverified. Produces: a number table. Unverified numbers do not go into the new copy.
+3. **Score the audit.** Score each section against the table below and note the one biggest problem in each. Produces: a score out of 100 and a ranked fix list.
+4. **Pick 3 to 5 buyer pains.** Take them from `context/icp/`, in the buyer's own words. Every line you write should serve one of them. Produces: the pain list you write against.
+5. **Write the headline.** Three options, each one sentence: who you help, and what they get. Keep the key words in the first 100 characters, since LinkedIn cuts the rest in most views. Produces: three headlines with a recommended pick.
+6. **Write the About section.** Open on the reader's pain, in their words, before the "see more" cut. Then what you have seen go wrong, how you help, proof, and end on one low-friction ask (a DM keyword, a link to a resource, a short call). Write a long version and a five-line short version. Produces: About, long and short.
+7. **Rewrite every Experience entry.** Current role in depth: who it serves, what changes for them, results. Past roles in the past tense, short. Count the entries in the export and the rewrites; the numbers must match. Produces: every entry rewritten.
+8. **Plan the Featured section.** Up to three items, each a link with one statement and one call to action, ordered from lowest to highest commitment. Produces: a Featured plan.
+9. **Write the banner brief.** One line of copy that names the category and the buyer, an optional short proof point, and a note to keep the left third clear (the profile photo covers it on desktop and mobile). Produces: banner copy and layout notes for a designer.
+10. **Hand over.** Produces the refresh doc below, plus a recommendation request the user can send to two or three past clients.
 
----
+### Audit table
 
-## Audit scoring table (8 sections)
+| Section | Max | What earns the points |
+|---|---|---|
+| Profile picture | 10 | Face clear at small size, eye contact, good contrast |
+| Banner | 15 | One message, names the buyer, nothing under the photo |
+| Headline | 15 | Names the buyer and the outcome in their words |
+| About | 20 | Opens on a pain, specific, has proof, ends on one ask |
+| Featured | 10 | Links not posts, clear calls to action, three at most |
+| Experience | 15 | Current role explains the offer, results, correct tenses |
+| Recommendations | 10 | Recent, relevant, describe a problem and an outcome |
+| Contact link | 5 | Present and points at the one action |
 
-This table is the load-bearing decision surface for the audit phase. Every audit fills it in.
+## What good looks like
 
-| Section | Max Score | Key Criteria |
-|---------|-----------|-------------|
-| **Profile picture** | /10 | Color (not b/w), smile, eye contact, zoom, branded background, contrast |
-| **Banner** | /15 | Branded whitespace, clear category, proof points, ICP resonance |
-| **Headline** | /15 | Formula fit, ICP clarity, desire/outcome, buyer language |
-| **About** | /20 | PAIS structure, hook strength, CTA, specificity, proof |
-| **Featured** | /10 | Links (not posts), CTA quality, friction level (3 max) |
-| **Experience** | /15 | Current role depth, story, ideal client described, results |
-| **Recommendations** | /10 | Problem-solution-outcome structure, relevance, recency |
-| **Bio-link** | /5 | Presence, CTA coverage, number of links |
-| **TOTAL** | **/100** | |
+- A stranger can say who the profile is for and what it fixes after reading only the headline.
+- The About opens on the buyer, not on the person's career history.
+- Every number on the page is verified or confirmed by the user.
+- There is one call to action, repeated consistently across About, Featured and the contact link.
+- The copy sounds like the person, using the tone-of-voice file.
 
-Status flags: ✓ Good (>70%) | ⚠ Needs work (40-70%) | ✗ Critical (<40%)
+## Mistakes to avoid
 
----
+- A headline that lists five job titles or skills.
+- An About that opens with "I am a passionate..." or a career summary.
+- Inventing results, client names or testimonials. Use `[need real metric]` instead.
+- Keeping copy that sells a business the person no longer runs. Check Experience dates.
+- Claims of speed ("in 30 days") that nothing on the page supports.
+- Several competing asks. Pick one.
 
-## Process
+## Output
 
-3-phase flow: Profile Data Gathering → Profile Audit (using the 8-section scoring table above) → Optimized Copy Generation. Full step-by-step in the premium reference.
+Save to `outputs/social/linkedin/MMYY-profile-refresh.md`:
 
----
+1. Audit score out of 100 with the section table and ranked fixes.
+2. Number table (verified, confirmed, unverified).
+3. Three headlines, with a pick.
+4. About: long and short.
+5. Every Experience entry.
+6. Featured plan.
+7. Banner brief.
+8. Recommendation request message.
+9. Missing context, if any.
 
-## Endorsement Strategy
-
-Skill endorsements signal ICP relevance to LinkedIn's search algorithm and 360brew's semantic map. Include this as a quick-win recommendation in all profile audits.
-
-**Approach:**
-- Endorse 10–15 relevant contacts proactively. Most reciprocate within 1-2 weeks.
-- Focus on contacts who are ICP-adjacent (peers, past colleagues, complementary service providers).
-- Prioritise skills that match ICP search terms: GTM, B2B SaaS, positioning, go-to-market, product marketing, content strategy, pipeline generation.
-- Remove irrelevant skills (e.g. "Microsoft Excel", "Photoshop") that dilute semantic topic signal.
-- Keep the top 3 pinned skills directly aligned to the ONE offer (the one thing you want to be hired for).
-
-**Why it matters:** LinkedIn's member embedding system weighs skill endorsements as signals of expertise in specific topic clusters. Endorsements from relevant contacts reinforce your semantic profile faster than self-selected skills alone.
-
----
-
-## Profile clarity tenets
-
-Voice-locked rules — these stay in body. Source: Nick Broekema / Content Design, March 2026.
-
-- [ ] **Headline = one sentence** — Who you help + what they get + how fast. Not a laundry list of capabilities.
-- [ ] **Banner = single static message** — Not a carousel of rotating promises. One clear line.
-- [ ] **About section: mobile readability** — Shorter lines, breathing room, dynamics. No big blocks of text on mobile.
-- [ ] **About section: less is more** — Keep ICP language but cut without losing meaning. Wordy = weaker.
-- [ ] **Profile-recommendation alignment** — Does the profile reflect what clients consistently say? If all recs say "fast, high quality," the profile should lead with speed + quality.
-- [ ] **ICP specificity** — Does the profile name the actual ICP role + company stage? Don't be everything to everyone.
-
----
-
-## Anti-Hallucination Guardrails
-
-1. **Never invent client metrics, results, or proof points.** Only use data provided or mark as `[PLACEHOLDER: need real metric]`
-2. **Don't fabricate recommendations or testimonials.** If none exist, note the gap and provide the request template
-3. **No invented company descriptions.** Use scraped data or ask for clarification
-4. **Mark assumptions clearly.** Use "Example:" prefix for illustrative scenarios
-5. **Verify proof points are real.** Ask user to confirm before including specific numbers in banner/about
-
----
-
-## MCP Data Integration
-
-**Level:** 0 — Context (heavy data gathering)
-
-### Pulls fresh
-
-| Source | What to pull | Tool | When |
-|--------|-------------|------|------|
-| **Apify** | LinkedIn profile data (headline, about, experience, skills, recommendations) | `search-actors` → `fetch-actor-details` → `call-actor` | Always |
-| **Firecrawl** | Company website (for messaging alignment) | `firecrawl_scrape` | If no company notes are provided |
-
-### Apify workflow
-
-1. Search for LinkedIn profile scraper: `search-actors` with query "LinkedIn profile scraper"
-2. Get actor details: `fetch-actor-details` for the selected actor
-3. Run actor: `call-actor` with the LinkedIn profile URL as input
-4. Get results: `get-actor-output` for structured profile data
-
-### Fallback (no Apify/scraping)
-
-If scraping fails or is unavailable:
-- Ask user to copy-paste each profile section manually
-- Request screenshots for visual elements
-- Proceed with manual data — all frameworks still apply
-
----
-
-## Quality
-
-Pre-delivery checklist covers audit quality (verbatim evidence, score sums correct), copy quality (formula adherence, PAIS completeness, proof points real), voice quality (matches the person's tone of voice), and the Profile Clarity Tenets restated for review. Worked example + anti-examples in the premium reference.
+After the profile is fixed, plan posts with `/linkedin-weekly-content`.

@@ -1,72 +1,92 @@
 ---
-name: tov-guidelines
-description: Extracts a company's tone of voice from its existing content (website, blog, social, docs) and turns it into usable guidelines: tone attributes with before/after, vocabulary, patterns and anti-patterns. Use when asked for tone of voice, brand voice or writing guidelines.
+name: "tov-guidelines"
+description: "Extracts a company's tone of voice from its own content and turns it into rules a writer or an AI can follow. Phase 1 analyses 15 to 20 pages for sentence, paragraph, word and structure patterns with frequency counts; after the user reviews it, Phase 2 writes the guidelines: tone attributes with before and after examples, a We are / We are not table, tone by context, vocabulary to use and avoid, and open questions. Triggers: \"tone of voice\", \"brand voice\", \"voice guidelines\", \"writing style guide\", \"extract voice from our website\", \"TOV\". Not for visual identity (use /brand-kit) or messaging (use /messaging)."
+version: "1.0.0"
+license: "MIT"
 ---
 
 # TOV guidelines
 
-Extract actionable editorial tone of voice guidelines from a company's existing content. Two-phase workflow: Phase 1 analyzes website content to surface evidence-based voice patterns; Phase 2 codifies those patterns into guidelines that downstream content skills consume. User review gate sits between the two phases.
+Find out how a company actually writes, then write that down as rules specific enough that a new writer, or an AI, sounds like them on the first draft. Two phases with a review in between: first the evidence, then the guidelines.
 
-## When to run
+## When to use it
 
-- User says "tone of voice", "brand voice", "voice guidelines", "writing style guide", or asks to extract voice from a URL.
-- Starting a new content program for a client and the team needs one voice contract for every piece of copy.
-- Existing TOV is stale (>6 months) or content has drifted from documented voice.
+- Building the context folder, before any copy or content work.
+- Starting a content program, or onboarding writers or AI tools.
+- When content has drifted, or the existing guide is more than six months old.
 
-**Don't run when:** user wants visual brand identity, product messaging, to write content directly, or just a quick voice description (answer directly).
+Don't use it for colours and fonts (`/brand-kit`), for what to say (`/messaging`), or when the user only wants a one-line description of the voice.
 
 ## Inputs
 
-| Input | Required | Source |
-|-------|----------|--------|
-| Company URL | yes | User |
-| Founder context (transcript, notes, voice preferences) | optional | User |
-| Existing brand guidelines (to update) | optional | User |
-| Target audience | optional | User |
+**Required:** the company website URL. It needs a homepage and at least 5 to 10 pages of real content. If it's thin, say so and flag the sample size in the output.
 
-**Validate before proceeding:** URL is accessible, site has homepage + 5-10 pages of content. If thin, flag sample-size limitation in output.
+**Optional:** founder notes or transcripts, an existing style guide to update, `context/icp/` for the reader, `context/expert-pov/` for the founder's own voice.
 
-## Steps
+**Paths.** Write `context/brand/MMYY-tov-analysis.md` (Phase 1) and `context/brand/MMYY-tov-guidelines.md` (Phase 2). Agency or consultant? Swap `context/` for `clients/<client>/context/` throughout.
 
-Two phases. Phase 1 outputs `tov-analysis.md`. User reviews. Phase 2 outputs `tov-guidelines.md`.
+**Tools.** Page fetching for the site. Web search with a site filter helps collect founder posts. Exa or Firecrawl are fine if you have them.
 
-### Phase 1 — Analysis
+## Phase 1: analysis
 
-1. **Discover site structure** — fetch homepage, extract internal links, filter same-domain only, prioritize `/about`, `/manifesto`, `/values`, `/blog/*`, `/case-studies/*`, `/pricing`, `/faq`.
-2. **Scrape 15-20 pages** in priority order: homepage → about/values → blog (3-5) → case studies (2-3) → pricing → FAQ → landing pages.
-3. **Extract sentence-level patterns** — average length, person (1st/3rd), question frequency, imperative usage.
-4. **Extract paragraph-level patterns** — average length, openings, transitions, evidence placement.
-5. **Extract word-level patterns** — company vocabulary, customer/industry vocabulary, banned/avoided words, modifier frequency.
-6. **Extract structural patterns** — headers (sentence vs title case), CTA placement and phrasing, proof stacking, section organization.
-7. **Score frequency** — High (80%+ of pages), Medium (40-79%), Low (<40%), Conflict (contradictory).
-8. **Build content-type voice mapping** — table of person/formality/CTA per page type (homepage, blog, case study, pricing).
-9. **Generate voice-in-action examples** — generic → on-brand transformations, drawn from actual scraped text (never invented).
-10. **Identify inconsistencies** — flag conflicts (e.g., homepage uses "I", pricing uses "we") for Phase 2 resolution.
-11. **Document gaps** — what couldn't be determined; suggest founder interview questions.
-12. **Write `tov-analysis.md`** using the premium reference (44-section canonical scaffold; compact alternative in same file).
-13. **Present to user — Review gate.** User must confirm patterns, correct misidentifications, and answer gap questions before Phase 2.
+1. **Pick the pages.** Homepage, about or values, 3 to 5 blog posts, 2 to 3 case studies, pricing, FAQ, a landing page. Aim for 15 to 20.
+2. **Sentence patterns:** average length, first or third person, questions, imperatives.
+3. **Paragraph patterns:** length, how they open, where evidence sits.
+4. **Word patterns:** the company's own terms, the customer's terms, words they avoid, how often they use modifiers.
+5. **Structure patterns:** sentence or title case headers, CTA wording and placement, how they stack proof.
+6. **Score frequency.**
+   - High: 80% of pages or more.
+   - Medium: 40 to 79%.
+   - Low: under 40%.
+   - Conflict: pages contradict each other.
 
-### Phase 2 — Generation
+   Show the count ("5 of 6 pages").
+7. **Map voice by content type.** Person, formality and CTA style for homepage, blog, case study and pricing.
+8. **Collect real examples** for each pattern. Use real sentences only, never invented ones.
+9. **Flag inconsistencies and gaps**, with the questions you'd ask the founder.
+10. **Review gate.** The user confirms the patterns, corrects anything wrong and answers the gap questions. Don't start Phase 2 without this.
 
-14. **Incorporate user feedback** — apply corrections, resolve inconsistencies, fill gaps with founder answers.
-15. **Generate `tov-guidelines.md`** using the premium reference — primary reader, tone attributes with before/after, pattern library with LLM guidance, vocabulary lists, structure templates, anti-patterns. **Always include an AI-speak anti-patterns section — select ≥5 relevant rows per the premium reference and embed them inline with the client's own examples, stripping row numbers and internal paths so the client's doc stands alone.**
-15a. **Append the 'We Are / We Are Not' table** per the premium reference Template 1. Source every row from Phase 1 evidence; mark confidence per row; overall confidence is the worst of any row. Minimum 5 rows, maximum 8.
-15b. **Append the tone-by-context matrix** per Template 2. Cover the 7 default contexts (cold outbound, nurture, objection-handling, sales-call follow-up, support reply, case study, social post). Add or split rows for client-specific contexts.
-15c. **Append the open-questions list** per Template 3. Minimum 3 questions, each with a "Why it matters" line naming the downstream unblock.
-16. **Add source attribution** — every guideline traces to a source URL; frequency scores carried forward; unresolved gaps marked "TBD — requires founder input".
-17. **Self-evaluate** per the premium reference (completeness, evidence, guardrails, self-roast). Surface improvement prompts to user when checks fail.
-18. **Save approved output as reference example** if user explicitly approves — see the premium reference.
+## Phase 2: guidelines
+
+1. **Apply the feedback** and resolve each inconsistency.
+2. **Write the core guide:**
+   - who reads it
+   - 3 to 5 tone attributes, each with a before and after rewrite
+   - vocabulary to use and avoid
+   - structure templates for the main content types
+3. **We are / We are not table.** 5 to 8 rows, each backed by Phase 1 evidence.
+4. **Tone by context.** How the voice shifts for these contexts:
+   - cold outreach
+   - nurture email
+   - objection handling
+   - sales follow-up
+   - support reply
+   - case study
+   - social post
+5. **Tone by reader emotion.** How to write to someone frustrated, sceptical, excited or rushed.
+6. **AI writing tells to avoid.** At least five patterns that would make this brand sound machine-written, shown with the brand's own fix. Examples: generic praise openers, three short parallel sentences, "it's not X, it's Y" contrasts, filler transitions, closing on "what do you think?".
+7. **Optional sections**, only when they apply:
+   - hard questions answered: security, pricing, a big competitor. Mark these draft until the founder approves.
+   - product microcopy, for companies with a product UI.
+   - AI assistant voice, for companies with a chatbot.
+8. **Open questions.** At least three, each saying what it unblocks.
+9. **Source every rule** to a page, or mark it "TBD, needs founder input".
 
 ## What good looks like
 
-### Evaluations
+- At least 15 pages read, with findings in every pattern category.
+- Frequencies are counts, never "usually" or "often".
+- No adjective-only rules. "Friendly" isn't a guideline; "use 'you' in the first sentence of every page" is.
+- Every example is real text from the site.
+- A writer could pick the right tone for a support reply without asking anyone.
 
-A TOV output passes when:
+## Mistakes to avoid
 
-- [ ] 15+ pages scraped, all pattern categories (sentence, paragraph, word, structural) have findings.
-- [ ] Frequency scores based on actual counts (e.g., "5 of 6 pages, 83%"), not "usually" or "often".
-- [ ] Every guideline traces to a source URL.
-- [ ] All examples are from actual scraped text (no invented illustrative examples).
-- [ ] Inconsistencies explicitly flagged, not papered over; gaps documented with founder questions.
-- [ ] No adjective-only descriptions ("friendly", "professional"); no vague guidelines ("use conversational language").
-- [ ] All 6 critical questions answered: who reads / what tone sounds like / patterns repeat vs vary / words used / structure / what to refuse.
+- Writing the voice you wish they had instead of the one they have. Note the gap; don't paper over it.
+- Skipping the review gate.
+- Copying another company's style guide structure and filling it with adjectives.
+- Rules so vague any brand could use them.
+
+## Chain
+
+Step 6 of the suggested chain: `/company-context` → `/icp-research` → `/competitor-research` → `/win-loss` → `/expert-pov` → **tov-guidelines** → `/brand-kit` → `/positioning` → `/messaging` → `/funnel-strategy` → `/goals`.

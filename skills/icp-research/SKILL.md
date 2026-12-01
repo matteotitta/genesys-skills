@@ -1,97 +1,87 @@
 ---
-name: icp-research
-description: Builds an ideal customer profile from a company's own website: case studies, testimonials and solutions pages become personas, segments, pains and buying triggers, each backed by evidence. Use when asked for ICP research, customer personas or who a company sells to.
+name: "icp-research"
+description: "Builds an ideal customer profile from evidence: case studies, testimonials, customer logos, solutions pages, reviews and any sales notes you have. Produces market sizing layers, firmographic segments, a champion and an economic buyer persona, a negative ICP, intent signals, customer proof points and a voice-of-customer section in the buyers' own words, every claim sourced. Triggers: \"ICP research\", \"ideal customer profile\", \"who are our customers\", \"customer segments\", \"buyer personas\", \"who should we target\". Run after /company-context. Not for competitor analysis (use /competitor-research) or call transcript patterns (use /win-loss)."
+version: "1.0.0"
+license: "MIT"
 ---
 
-# ICP research skill
+# ICP research
 
-Generate ideal customer profiles for B2B SaaS clients through systematic research and structured output.
+Work out who actually buys, who signs, who uses it and who isn't a fit, from what customers have said and done in public and in your own records. The output is the ICP file every later skill reads before it writes a word.
 
-## Report structure
+## When to use it
 
-The final ICP report follows this numbered section order:
+- Building the context folder, right after `/company-context`.
+- Before positioning or messaging work, when nobody can say who the best customers are in one sentence.
+- When sales keeps chasing deals that don't close and you suspect the target is too broad.
 
-| Section | Purpose |
-|---------|---------|
-| Header | Research date, website, category, confidence score (1-5) |
-| 1. Executive summary | High-level synthesis of findings and strategic recommendations |
-| 2. TAM analysis | Market sizing with targeting strategy per layer (TAM/SAM/SOM/ICP) |
-| 3. Firmographics analysis | Geographic, industry, company segment patterns, and technographics |
-| 4. Roles and personas | Core use case, Champion deep-dive, Economic Buyer deep-dive, buying journey |
-| 5. Negative ICP | Who is NOT a fit, disqualification criteria, and red flags |
-| 6. Customer proof points | Named customers, outcomes, and evidence with URLs |
-| 7. Voice of customer synthesis | Language patterns, pain points, and outcome terminology |
-| 8. ICP segment definitions | Scoring matrix, in-market signals, segment deep-dives |
-| 9. Intent signals and buying triggers | Observable signals indicating purchase readiness |
-| 10. Recommendations | Prioritization and messaging by segment |
-| 11. Data gaps | Missing information and follow-up suggestions |
-| 12. Source appendix | All sources with access dates, URLs, and confidence levels |
+Don't use it to analyse sales calls (`/win-loss`) or competitors (`/competitor-research`).
 
-**Confidence score calculation:** Count High/Medium/Low data points. Score 5 if >70% High, Score 4 if >50% High, Score 3 if mixed, Score 2 if >50% Low, Score 1 if >70% Low.
+## Inputs
 
----
+**Required:** the company website URL. If it's missing, ask.
 
-## Sorting rules
+**Recommended:** `context/company/` from `/company-context`; links to case studies and testimonials; a customer list or CRM export (strip names and emails first); sales notes on wins and objections; any existing ICP document to check against.
 
-Apply consistently across all tables:
+If a recommended input is missing, run from what you have and list what's missing in the data gaps section.
 
-| Dimension | Sort order |
-|-----------|------------|
-| Decision role | **Champion → Economic Buyer → User → Influencer** |
-| Company size | Enterprise → Mid-market → SMB → Startup |
-| Frequency | Very high → High → Medium → Low |
-| Confidence | High → Medium → Low |
-| Customer concentration | High → Medium → Low |
-| Priority | 1 → 2 → 3 → 4 |
-| Industry presence | Strong → Moderate → Emerging |
+**Paths.** Write to `context/icp/MMYY-icp.md`. Agency or consultant? Swap `context/` for `clients/<client>/context/` throughout.
 
----
+**Tools.** Web search and page fetching are enough. Exa or Firecrawl help if you have them. Review sites (G2, Capterra) and the company's LinkedIn page are useful public sources.
 
-## Workflow
+## Steps
 
-The research runs in 3 phases. Read the premium reference for the full step-by-step.
+1. **Find the evidence pages.** Customers, case studies, testimonials, solutions or industry pages, pricing, integrations, review sites.
+   *Produces:* a source list with URLs and access dates.
+2. **Extract raw data per customer.** Company name, industry, size, region, role of the person quoted, the problem they described, the outcome they reported, tools they mention.
+   *Produces:* a customer evidence table.
+3. **Normalise the attributes.** Put size, industry and region into consistent bands so you can count them.
+4. **Find the segments.** Count which industries, sizes and regions repeat. A segment needs several customers behind it, not one logo.
+   *Produces:* 2 to 4 candidate segments with counts.
+5. **Size the market in layers.** Total market, the part you can serve, the part you can realistically win, and the ICP as the best slice of that. Show the maths and mark estimates. Each layer must be smaller than the one above.
+6. **Build two personas.** The champion (who feels the pain and pushes for the purchase) and the economic buyer (who signs). Cover goals, pains, triggers, objections and how each one judges success. They must read differently.
+7. **Write the negative ICP.** Who looks like a fit but isn't, and the signals that disqualify them.
+8. **List intent signals and buying triggers.** Observable events that show a company is ready: a new hire, funding, a tool change, a regulation, a growth milestone.
+9. **Collect proof points.** Named customers with outcomes and URLs. Only customers referenced in public or in data the user gave you.
+10. **Synthesise voice of customer.** Exact phrases customers use for their problem and their outcome. Quote, don't paraphrase.
+11. **Recommend the priority segment.** Rank the segments and say why the first one wins.
+12. **List data gaps** and what would fill them (interviews, CRM fields, win-loss).
 
-Phase summary:
+## Output shape
 
-1. **Data extraction** — discover key pages (customers, case studies, solutions, pricing, integrations, G2, LinkedIn) → extract raw data with URL+date per source → normalize attributes (geography, industry, company size, team size, tech stack)
-2. **Analysis and synthesis** — identify patterns per segment → build Champion + Economic Buyer deep-dives → identify negative ICP + intent signals → collect proof points → document technographics → calculate TAM with targeting strategy → identify ICP as highest-priority segment below SOM
-3. **Structured output** — generate the 12 numbered sections, apply sorting rules, include rich descriptions with URLs and dates
+Open with a 3-line TLDR and a short block of open questions. Then:
 
----
+1. Header: date, website, confidence score 1 to 5.
+2. Market sizing layers with the maths.
+3. Firmographics: industry, size, region, tech stack patterns.
+4. Personas: champion, economic buyer, and users or influencers if relevant.
+5. Negative ICP.
+6. Customer proof points.
+7. Voice of customer.
+8. Segment definitions, ranked, with intent signals.
+9. Recommendations.
+10. Data gaps.
+11. Sources with URLs, dates and confidence.
 
-## Input requirements
+Sort roles as champion, economic buyer, user, influencer. Sort sizes from largest to smallest.
 
-### Required
-- **Website URL** — primary company website
+## What good looks like
 
-### Optional (improves quality)
+- Every customer named is public or came from the user's own data.
+- Quotes are verbatim and attributed to a role.
+- The champion and the economic buyer have different pains and different success measures.
+- The negative ICP excludes real companies someone might chase.
+- Segment claims show their count ("6 of 14 case studies"). Small samples are flagged once, not repeated in every section.
+- The confidence score matches the evidence: mostly high-confidence sources score 4 or 5, mostly estimates score 1 or 2.
 
-| Input | Purpose |
-|-------|---------|
-| Case studies URL | Direct link to case studies page |
-| Testimonials URL | Direct link to testimonials |
-| Market context | Category, competitors, GTM approach |
-| Sales call notes | Win/loss context, objections |
-| Existing ICP docs | Validate or expand current understanding |
+## Mistakes to avoid
 
----
+- Inventing customer names or composite quotes.
+- Personas built from imagination ("Marketing Mary, 34, loves podcasts").
+- Market sizing that grows as it narrows, or a top-down number with no maths.
+- Calling one big logo a segment.
+- Writing the same caveat in every section. Say it once and point to it.
 
-## Anti-hallucination guardrails
+## Chain
 
-1. **Never invent customer names.** Only cite publicly referenced customers.
-2. **Quote verbatim.** Use exact customer language in quotes.
-3. **Mark confidence levels.** Tag data as High/Medium/Low confidence.
-4. **Cite sources with URLs and dates.** Include URL and access date for every claim.
-5. **Acknowledge gaps.** Explicit "Not available" for missing data.
-
-| Confidence | Definition |
-|------------|------------|
-| High | Direct from official source, verifiable |
-| Medium | Third-party source, multiple signals |
-| Low | Single indirect source, inferred |
-
----
-
-## Quality
-
-Pre-delivery checklist (coverage / personas / segments / evidence): the premium reference.
+Step 2 of the suggested chain: `/company-context` → **icp-research** → `/competitor-research` → `/win-loss` → `/expert-pov` → `/tov-guidelines` → `/brand-kit` → `/positioning` → `/messaging` → `/funnel-strategy` → `/goals`.

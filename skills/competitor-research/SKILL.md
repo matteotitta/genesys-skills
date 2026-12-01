@@ -1,89 +1,80 @@
 ---
-name: competitor-research
-description: Runs a 13-dimension dossier on a B2B SaaS competitor (product, ICP, pricing, reviews, content, launches, SEO/AEO, GTM, social, paid) with confidence levels, cited sources and a data-gaps list. Use when asked for competitor analysis, a competitive landscape or X vs Y.
+name: "competitor-research"
+description: "Researches one B2B SaaS competitor across 13 dimensions (company, product, ICP, pricing, reviews, content, launches, search and AI visibility, tech stack, hiring, go-to-market, social, paid ads) and writes a sourced dossier with an executive summary, a threat level, strengths and weaknesses, and a data gaps section. Run it once per competitor, then compare. Triggers: \"competitor analysis\", \"competitor research on\", \"what is [competitor] doing\", \"compare us to\", \"competitive landscape\", \"battlecard prep\". Run after /company-context and /icp-research. Not for researching your own company (use /company-context)."
+version: "1.0.0"
+license: "MIT"
 ---
 
 # Competitor research
 
-## Research substrate
+Build a dossier on one competitor that a marketer, a seller and a founder can each act on. The rule that governs everything: **no data point without a source.** Every claim carries a URL and an access date, or it's marked `[Not available]`.
 
-## When to run
+## When to use it
 
-Invoke when the user asks for: `competitor analysis for X`, `battlecard research for X`, `competitive landscape for [market]`, `compare X vs Y`, `what's [competitor] doing?`. Do **NOT** invoke for: qualifying a company, product messaging only, researching the user's own company, or single-feature questions (answer directly).
+- Building the context folder, after you know who your customer is.
+- Before positioning, so you know what buyers compare you to.
+- When a competitor shows up in deals more often, or launches something.
 
-Three run modes — pick by cadence and depth needed:
-
-- **First run** (~90 min) — `/competitor-research [competitor]`. New competitor, no existing dossier. Phases 1–3 (or 1–4 for aggregate).
-- **Quick scan** (~30 min, weekly) — `/competitor-research --quick [competitor]` or `/loop 1w`. Refreshes fast-moving data only (news, Clay, G2, internal sources). Updates "Recent changes" header — sections without changes stay untouched.
-- **Deep refresh** (~90 min, monthly) — `/competitor-research --refresh [competitor]` or `/loop 1M`. Full 13-dimension cycle with TrustPilot monitor and Phase 4 aggregate (if 2+ competitors refreshed this cycle).
-
-Full cadence + refresh discipline → the premium reference. Visual phase map → the premium reference.
-
-**The Iron Law:** no data point without source. Every claim cites a URL + access date or is marked `[Not available]`. Estimates need explicit confidence + reasoning. "Fast + wrong = useless."
+Don't use it for your own company (`/company-context`) or a single factual question ("what does X charge?"), which you can answer directly.
 
 ## Inputs
 
-**Required:**
+**Required:** the competitor's name and website. If the name is ambiguous, confirm before you start.
 
-- `competitor name` — exact company/product name (e.g., `Linear`, `Lovable`).
-- `website URL` — competitor's site (e.g., `linear.app`).
+**Recommended:** `context/company/` and `context/icp/` (so you can judge the threat against your own buyer), any existing dossier to refresh, and the questions the user cares about most (pricing, outbound, a feature).
 
-**Recommended (improve quality):**
+**Paths.** Write to `context/competitors/MMYY-<competitor-slug>.md`. With two or more dossiers done, add `context/competitors/MMYY-landscape.md`. Agency or consultant? Swap `context/` for `clients/<client>/context/` throughout.
 
-- `client context` — current positioning sharpens the comparative angle.
-- `specific questions` — focus areas (e.g., "deep dive on their pricing model and outbound motion").
-- `research mode` — `single deep dive` (default) or `comparison matrix` (3–6 competitors).
+**Tools.** Web search and page fetching cover most of it. Exa helps find similar companies and clean page text; Firecrawl helps with pricing and comparison pages. Paid SEO and tech-stack tools are optional: if you don't have one, say so in that dimension rather than guessing. On a large site, list the pages first and only read the ones that matter (product, pricing, positioning, customers).
 
-If competitor name is ambiguous (e.g., "Cursor", "Base", "Linear"), confirm with the user before starting. If website URL is missing, ask — don't guess.
+## The 13 dimensions
+
+1. **Company:** founding, funding, headcount, leadership.
+2. **Product:** core offer, key features, what changed recently.
+3. **ICP:** who they sell to, judged from their case studies and logos.
+4. **Pricing:** model, tiers, entry price, what's gated behind sales.
+5. **Reviews:** themes in G2, Capterra or Trustpilot praise and complaints, with counts.
+6. **Content:** what they publish, how often, which topics.
+7. **Launches:** what they've shipped in the last 12 months.
+8. **Search and AI visibility:** the topics they rank or get cited for.
+9. **Tech stack:** tools visible on the site, if you can see them.
+10. **Hiring:** open roles by team, which signal where they're investing.
+11. **Go-to-market:** self-serve, sales-led or both; channels; partnerships.
+12. **LinkedIn and social:** founder and company activity, recurring themes.
+13. **Paid advertising:** ads visible in public ad libraries, angles they test.
 
 ## Steps
 
-1. **Confirm scope and disambiguate** → the premium reference. Verify name + URL, select run mode, lock disambiguation.
-2. **Pre-flight optional MCPs** → check Clay, Granola, Google Drive, CRM, Notion availability per the premium reference ("Optional internal intel sources"). For each available, queue the corresponding queries; for each missing, skip silently.
-3. **Research 13 dimensions** → the premium reference. Order: Company → Product → ICP → Pricing → Reviews → Content → Launches → SEO/AEO → Technographics → Openings → GTM → LinkedIn/Social → Paid advertising. Each dimension has tool fallbacks (Ahrefs → Serper → manual; Apify → Firecrawl → manual). Frameworks + scoring → the premium reference ("Core frameworks").
-4. **TrustPilot customer monitor** (deep refresh only, customer-facing competitors only) → run inside Step 2.5 per the Phase 2 file. Score top 10–15 customers 🟢/🟡/🔴.
-5. **Synthesize and assign confidence** → the premium reference. Assign `[VERIFIED]/[INFERRED]/[ESTIMATED]/[UNAVAILABLE]` per claim, write 2–3-paragraph executive summary, document data gaps with follow-up actions.
-6. **Aggregate analysis** (only if 2+ competitors researched for same client) → the premium reference. Build threat matrix, feature parity table, credibility audit, 3–5 strategic recommendations. Save as `MMYY-aggregate-insights.md` in client's competitors folder.
-7. **Apply attribution standard** — inline `(Source: X)` per claim (not the verbose `[VERIFIED: url, date]` block); consolidate full URLs + access dates + confidence in the **Sources & data quality** table at the end of the document. Quality threshold: ≥50% Verified, ≤20% Estimated.
-8. **Write to client folder** per output template → the premium reference ("Inline canonical, v2.7" — 13 dimensions, TrustPilot sub-section, Recent changes header, Sources & data quality table). For matrix mode → the premium reference ("Compact alternative"). Search query patterns per dimension → the premium reference. Common source URL patterns → the premium reference.
-9. **Self-evaluate against quality gates** → the premium reference. Run completeness, evidence-quality, and guardrail checks before declaring "done".
-10. **Push** to Notion (Competitor Research Database) and Google Docs (`client_folder/context/competitor-research/`) per the push targets in frontmatter. For refresh mode, update the existing Notion page rather than creating a duplicate.
-11. **Offer iteration prompts** post-delivery → the premium reference. If user signals approval (`"great research"`, quick approval), offer to save the output as a reference example under the premium reference.
+1. **Confirm scope.** Name, URL, and what the user wants to learn. *Produces:* a one-line brief.
+2. **Research each dimension** in the order above. Note the source and date for each finding. If a dimension needs a tool you don't have, write `[Not available: needs X]` and move on.
+3. **Tag confidence.** `[VERIFIED]`, `[INFERRED]`, `[ESTIMATED]`, `[UNAVAILABLE]`. Aim for at least half verified.
+4. **Assess strengths and weaknesses** against your ICP, not in the abstract.
+5. **Set a threat level:** primary (same buyer, same problem, often in deals), enterprise tier (same problem, bigger buyer), direct ICP (same buyer, adjacent problem), watch (early or stealth), low, or defunct. Explain the call in two sentences.
+6. **Write the executive summary** last, in 2 to 3 short paragraphs.
+7. **List data gaps** with the action that would fill each one.
+8. **If you have 2 or more dossiers,** write a landscape file: threat table, feature comparison, where each competitor is weak, and 3 to 5 recommendations. Cite the dossiers rather than repeating them.
+9. **Hand off** to `/positioning`, which uses the competitor set as its list of alternatives.
+
+## Output shape
+
+Title the file `# Competitor research: [Name]`. Then: a recent-changes line (on a refresh), executive summary, threat level, a section per dimension with inline `(Source: X)` notes, strengths and weaknesses, data gaps, and a sources table at the end with URL, access date and confidence per dimension.
 
 ## What good looks like
 
-### Evaluations (binary pass/fail before declaring "done")
+- All 13 dimensions present, each either filled or marked with why it's empty.
+- Major claims (funding, size, pricing) have more than one source.
+- Review themes come with counts, not adjectives.
+- The threat level would make sense to your sales team.
+- A refresh updates the existing file and notes what changed, rather than creating a duplicate.
 
-- ≥3 sources per major claim (revenue, funding, team size, pricing).
-- ≥50% `[VERIFIED]` confidence; ≤20% `[ESTIMATED]`.
-- Threat level set on every competitor: `PRIMARY` / `ENTERPRISE TIER` / `DIRECT ICP` / `STEALTH WATCH` / `LOW` / `DEFUNCT`.
-- Inline `(Source: X)` on every key data point (no verbose `[VERIFIED: url, date]` blocks inline).
-- Sources & data quality table at end-of-document with URLs + access dates + confidence per dimension.
-- Data-gaps section non-empty if any dimension is incomplete or `[UNAVAILABLE]`.
-- All 13 dimensions present (or marked `[Not available]` / `[Requires premium tool]` explicitly).
-- Recent-changes header present in `--quick` and `--refresh` modes; "Last refreshed" date updated.
-- Output title is `# Competitor research: [Name]` exactly — no aliases like "competitive intelligence analysis" or "Competitive Intelligence Report".
-- Premium-tool limitations noted explicitly (Ahrefs absent → Serper or manual, BuiltWith absent → "Not available", JS-walled ad libraries → manual check noted).
+## Mistakes to avoid
 
-## Scheduling (recurring runs)
+- Copying their marketing claims as fact. Note the claim, then the evidence.
+- Guessing pricing that's behind "contact sales".
+- Reporting old news as current. Date every finding.
+- A weakness list that's really a wish list ("their UX is bad") with no evidence.
+- Restating every dossier inside the landscape file.
 
-```
-/loop 1w /competitor-research --quick [competitor-name] # weekly quick scan, set-and-forget
-/loop 1M /competitor-research --refresh [competitor-name] # monthly deep refresh, review-and-approve
+## Chain
 
-/schedule create --name "competitor-[name]-weekly" --cron "0 9 * * 1" --prompt "/competitor-research --quick [name]"
-/schedule create --name "competitor-[name]-monthly" --cron "0 9 1 * *" --prompt "/competitor-research --refresh [name]"
-```
-
-For multiple competitors in parallel: `/competitor-research --refresh --all` spawns one subagent per competitor in the premium reference.
-
-## Sourced patterns — person-level competitor profiling
-
-Standard `/competitor-research` profiles the *company* (11 dimensions covering positioning, pricing, features, content, GTM, team, funding, etc.). For deeper buyer-side intelligence, add a **person-level layer** that profiles the named decision-maker / champion / founder behind the competitor:
-
-- **Founder / CEO behavioral profile.** Public-content cadence (LinkedIn, X, podcast appearances), preferred narratives, hiring-page tells (what roles they're scaling), customer-conversation patterns (testimonials they highlight, objections they pre-empt). Read for *positioning intent* — founders telegraph strategy in public.
-- **Champion persona at the buying account.** Who actually drives the buy at their target accounts? Title patterns, tenure patterns, pain-point language (lifted from their case studies). This is the ICP-buyer side of the equation, not just the ICP-company side.
-- **Departure / hiring signals.** Recent senior departures at the competitor = signal of internal tension; recent senior hires = signal of investment lane. Both inform competitive timing.
-- **Social-graph cluster.** Who are they engaging with on LinkedIn? Who endorses them publicly? Builds a map of allied / adjacent companies that may be partnership or co-marketing candidates.
-
-Use when the standard 11-dimension company profile isn't enough — typically for direct-competitor showdowns or accounts where the champion person is the deal-maker (mid-market and below).
+Step 3 of the suggested chain: `/company-context` → `/icp-research` → **competitor-research** → `/win-loss` → `/expert-pov` → `/tov-guidelines` → `/brand-kit` → `/positioning` → `/messaging` → `/funnel-strategy` → `/goals`.
