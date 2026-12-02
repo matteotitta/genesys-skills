@@ -2,7 +2,7 @@
 
 # genesys-skills
 
-![Skills](https://img.shields.io/badge/skills-24-6400D7) ![Stars](https://img.shields.io/github/stars/matteotitta/genesys-skills?color=6400D7&labelColor=181723) ![License](https://img.shields.io/badge/license-MIT-BAFDFF?labelColor=181723)
+![Skills](https://img.shields.io/badge/skills-24-91E7FF?labelColor=020F19) ![Stars](https://img.shields.io/github/stars/matteotitta/genesys-skills?color=91E7FF&labelColor=020F19) ![License](https://img.shields.io/badge/license-MIT-F6F6F6?labelColor=020F19)
 
 **24 free Claude Code skills for B2B SaaS marketers.** Build your marketing context (ICP, competitors, positioning, messaging, voice), then plan and write content and run LinkedIn from it.
 
