@@ -8,6 +8,8 @@
 
 I'm [Matteo Titta](https://github.com/matteotitta), founder of [Genesys Growth](https://genesysgrowth.com). These are lite versions of skills I run on client work every week.
 
+![genesys-skills](.github/social-card.png)
+
 ## The skills
 
 | Skill | What it does |
