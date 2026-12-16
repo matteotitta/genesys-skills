@@ -51,7 +51,7 @@ Prefer plugins? The same skills install as three plugins from [genesys-free-plug
 
 ## Lite versions
 
-These carry the method: when to run, what to feed in, the steps and the quality bar. Students on [Marketing Engineering University](https://maven.com/matteo-tittarelli/marketing-engineering-university-genesys-growth) get the full versions, with the reference material, output templates and worked examples behind each step, packed into 18 plugins.
+These carry the method: when to run, what to feed in, the steps and the quality bar.
 
 ## License
 
